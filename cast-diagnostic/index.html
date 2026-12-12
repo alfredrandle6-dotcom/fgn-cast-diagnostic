@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>FGN Cast Diagnostic — Phone</title>
+    <style>
+      body { margin: 0; background: #07112e; color: #eef1fb; font: 16px/1.45 system-ui, sans-serif; }
+      main { max-width: 680px; margin: 0 auto; padding: 16px; }
+      h1 { color: #f5c542; font-size: 22px; margin: 4px 0 12px; }
+      nav { display: flex; gap: 8px; margin-bottom: 12px; }
+      nav a { flex: 1; text-align: center; padding: 10px; border-radius: 10px; background: #15214a; color: #cfd6ea; text-decoration: none; font-weight: 600; }
+      nav a.active { background: #f5c542; color: #07112e; }
+      .card { background: #0f1a3d; border: 1px solid #23305e; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+      label { display: block; font-size: 13px; color: #9fb3ff; margin-bottom: 4px; }
+      input, select { width: 100%; box-sizing: border-box; font-size: 17px; padding: 10px; border-radius: 8px; border: 1px solid #33427a; background: #07112e; color: #fff; }
+      .inline { display: flex; gap: 8px; } .inline input { flex: 1; }
+      button { font-size: 17px; font-weight: 700; padding: 12px 14px; border-radius: 10px; border: 0; background: #f5c542; color: #07112e; }
+      button.secondary { background: #2b3a70; color: #fff; }
+      button:disabled { opacity: .45; }
+      .actions { display: flex; gap: 8px; } .actions button { flex: 1; }
+      .verdict { font-size: 18px; font-weight: 700; padding: 12px; border-radius: 10px; margin-bottom: 12px; background: #1b2652; }
+      .verdict.pass { background: #0f5132; } .verdict.fail { background: #7a1c1c; }
+      #status { white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; color: #cfd6ea; }
+      #timeline { font: 12px/1.45 ui-monospace, monospace; max-height: 50vh; overflow: auto; }
+      .row { padding: 2px 0; border-bottom: 1px solid #17224a; word-break: break-word; }
+      .row.receiver { color: #f5c542; } .row.sender { color: #9fd3ff; }
+      dl.sdk { margin: 0; display: grid; grid-template-columns: 1fr; gap: 2px; }
+      dl.sdk dt { color: #8a93b0; font-size: 12px; margin-top: 6px; }
+      dl.sdk dd { margin: 0; white-space: pre-wrap; font: 15px/1.4 ui-monospace, monospace; color: #fff; word-break: break-word; }
+      dl.sdk dd.ok { color: #6ee7a8; } dl.sdk dd.bad { color: #ff8a8a; }
+      .muted { color: #8a93b0; font-size: 13px; } code { color: #f5c542; word-break: break-all; }
+    </style>
+    <script type="module" crossorigin src="/fgn-cast-diagnostic/cast-diagnostic/assets/sender-DUxbhfHb.js"></script>
+    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/telemetry-wPYvkKzZ.js">
+  </head>
+  <body>
+    <main>
+      <h1>FGN Cast Diagnostic</h1>
+      <nav>
+        <a data-stage="1" href="?stage=1">Stage 1</a>
+        <a data-stage="2" href="?stage=2">Stage 2</a>
+        <a data-stage="3" href="?stage=3">Stage 3</a>
+      </nav>
+      <div class="card">
+        <strong id="stage-title"></strong>
+        <p id="stage-desc" class="muted"></p>
+        <p class="muted">Receiver URL for this stage's Cast App ID:<br /><code id="receiver-url"></code></p>
+        <div id="app-id-entry">
+          <label for="app-id">Diagnostic Cast App ID for this stage</label>
+          <div class="inline"><input id="app-id" autocomplete="off" autocapitalize="characters" /><button id="save" class="secondary">Save</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <label>Cast SDK initialization</label>
+        <dl class="sdk">
+          <dt>Configured Application ID</dt><dd id="sdk-configured">—</dd>
+          <dt>SDK initialization status</dt><dd id="sdk-status">Not started</dd>
+          <dt>Active receiver Application ID (SDK)</dt><dd id="sdk-active">—</dd>
+          <dt>Device discovery status</dt><dd id="sdk-discovery">—</dd>
+          <dt>Initialization errors</dt><dd id="sdk-errors">None</dd>
+        </dl>
+      </div>
+      <div class="card" id="room-row">
+        <label for="room">Room you are hosting in this browser</label>
+        <select id="room"></select>
+      </div>
+      <div class="actions card">
+        <button id="cast" disabled>Cast to TV</button>
+        <button id="stop" class="secondary" disabled>Stop casting</button>
+      </div>
+      <div id="verdict" class="verdict">Loading…</div>
+      <div class="card"><div id="status"></div></div>
+      <div class="card"><label>Timeline (newest first, TV in gold, phone in blue)</label><div id="timeline"></div></div>
+    </main>
+  </body>
+</html>
