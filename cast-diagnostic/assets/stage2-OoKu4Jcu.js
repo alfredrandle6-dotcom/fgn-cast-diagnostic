@@ -1,0 +1,1 @@
+import"./telemetry-DMET-3Mq.js";import{r as t}from"./receiver-core-CxT3dRsi.js";import{l as d,s as m}from"./pairing-BnKI844y.js";import"./cast-w5ohPkEM.js";let r=null;t(2,{heartbeatData:()=>({pairedRoom:r??"none"}),beforeStart:e=>{d(e,o=>{r=o.roomCode,e.setStatus(`Paired with room ${o.roomCode} (no board, no WebSocket).`),m(e,o.senderId,{type:"paired",roomCode:o.roomCode})})}});
