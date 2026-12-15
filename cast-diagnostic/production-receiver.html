@@ -3,17 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FGN Production Cast Receiver</title>
+    <title>Family Game Night TV</title>
     <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
-    <script type="module" crossorigin src="/fgn-cast-diagnostic/cast-diagnostic/assets/production-stage3.js"></script>
-    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/production-telemetry.js">
-    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/storage-9tFrHJq3.js">
-    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/production-receiver-core.js">
+    <style>
+      html, body, #root {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: #07112e;
+        color: #f6f1e3;
+        font-family: system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+      }
+      .fgn-rx-wait {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        padding: 32px;
+        box-sizing: border-box;
+      }
+      .fgn-rx-title {
+        font-size: clamp(28px, 4.5vw, 56px);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #f2c14e;
+      }
+      .fgn-rx-status {
+        font-size: clamp(16px, 2.2vw, 24px);
+        color: #c8d2eb;
+        max-width: 720px;
+      }
+      .fgn-rx-spinner {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid rgba(242, 193, 78, 0.28);
+        border-top-color: #f2c14e;
+        animation: fgn-rx-spin 0.9s linear infinite;
+      }
+      @keyframes fgn-rx-spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+    <script type="module" crossorigin src="/fgn-cast-diagnostic/cast-diagnostic/assets/productionReceiver-5BT5nBxd.js"></script>
+    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/storage-DvnyvyEM.js">
+    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/index-CKoZF9zy.js">
     <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/cast-w5ohPkEM.js">
-    <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/pairing-BnKI844y.js">
-    <link rel="stylesheet" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/stage3-DOmic_ll.css">
+    <link rel="stylesheet" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/index-CMNlh6yB.css">
   </head>
-  <body style="margin:0;background:#07112e">
-    <div id="root"></div>
+  <body>
+    <div id="root">
+      <div class="fgn-rx-wait">
+        <div class="fgn-rx-title">FAMILY GAME NIGHT</div>
+        <div class="fgn-rx-spinner" id="fgn-rx-spinner" aria-hidden="true"></div>
+        <div class="fgn-rx-status" id="fgn-rx-status">Connecting to Family Game Night…</div>
+      </div>
+    </div>
   </body>
 </html>
