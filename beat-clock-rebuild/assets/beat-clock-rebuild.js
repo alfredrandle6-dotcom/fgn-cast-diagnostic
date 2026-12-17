@@ -4447,13 +4447,34 @@ var FGNAudio = (function(exports, react, jsxRuntime) {
             !showWheel && /* @__PURE__ */ jsxRuntime.jsx(ClockDial, { seconds: wholeSeconds, timerSeconds: game.timerSeconds, running: timer.running })
           ] }),
           showWheel ? /* @__PURE__ */ jsxRuntime.jsx(ChallengeWheel, { phase: game.phase, wheelStopSegment: game.wheelStopSegment, turnKey: game.turnKey }) : /* @__PURE__ */ jsxRuntime.jsx("div", { className: "relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center justify-center rounded-[2rem] border-2 border-[color:var(--st-accent)] bg-[color:var(--st-panel)] p-[clamp(1rem,3vh,2.75rem)] text-center", "data-testid": "card-beat-clock-challenge", children: game.challenge && /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
-            /* @__PURE__ */ jsxRuntime.jsx("div", { className: "rounded-full border border-[color:var(--st-accent)]/40 bg-[color:var(--st-accent)]/12 px-4 py-1 font-cond text-[clamp(.65rem,1.6vh,.9rem)] font-bold uppercase tracking-[.22em] text-[color:var(--st-accent)]", children: beatClockCategoryDisplayName(game.challenge.category) }),
-            /* @__PURE__ */ jsxRuntime.jsx("p", { className: "night-display mt-4 max-w-4xl text-[clamp(1.35rem,5.2vh,3.75rem)] leading-tight", children: game.challenge.prompt }),
-            game.challenge.completionCriteria && /* @__PURE__ */ jsxRuntime.jsxs("p", { className: "mt-3 max-w-3xl text-[clamp(.85rem,2vh,1.35rem)] opacity-75", children: [
-              "Done when: ",
-              game.challenge.completionCriteria
-            ] }),
-            game.challenge.acceptedAnswers?.length ? /* @__PURE__ */ jsxRuntime.jsxs("p", { className: "mt-2 max-w-3xl text-sm opacity-65", children: [
+            /* @__PURE__ */ jsxRuntime.jsx(
+              "div",
+              {
+                className: "rounded-full border border-[color:var(--st-accent)]/40 bg-[color:var(--st-accent)]/12 px-4 py-1 font-cond font-bold uppercase tracking-[.22em] text-[color:var(--st-accent)]",
+                style: { fontSize: "clamp(1rem, 1.8vh, 1.25rem)" },
+                children: beatClockCategoryDisplayName(game.challenge.category)
+              }
+            ),
+            /* @__PURE__ */ jsxRuntime.jsx(
+              "p",
+              {
+                className: "night-display mt-4 max-w-4xl leading-tight",
+                style: { fontSize: "clamp(2rem, 6vh, 4rem)", lineHeight: 1.08 },
+                children: game.challenge.prompt
+              }
+            ),
+            game.challenge.completionCriteria && /* @__PURE__ */ jsxRuntime.jsxs(
+              "p",
+              {
+                className: "mt-3 max-w-3xl opacity-75",
+                style: { fontSize: "clamp(1.25rem, 2.5vh, 1.75rem)", lineHeight: 1.2 },
+                children: [
+                  "Done when: ",
+                  game.challenge.completionCriteria
+                ]
+              }
+            ),
+            game.challenge.acceptedAnswers?.length ? /* @__PURE__ */ jsxRuntime.jsxs("p", { className: "mt-2 max-w-3xl opacity-65", style: { fontSize: "clamp(1rem, 1.8vh, 1.4rem)" }, children: [
               "Accepted answers: ",
               game.challenge.acceptedAnswers.join(" · ")
             ] }) : null
