@@ -1,0 +1,1 @@
+const D="https://playfgn.com";function a(r){return r+"-"+Date.now().toString(36)}function c(r,n,id){const start=performance.now();return{send(){},elapsedMs:()=>Math.max(0,Math.round(performance.now()-start)),sessionId:id,stage:n}}function e(r){return r instanceof Error?r.name+": "+r.message:String(r)}export{D,a,c,e};
