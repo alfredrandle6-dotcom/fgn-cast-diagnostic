@@ -4165,86 +4165,96 @@ var FGNAudio = (function(exports, react, jsxRuntime) {
     return { x: 320 + radius * Math.cos(radians), y: 320 + radius * Math.sin(radians) };
   }
   const BeatClockWheelArtwork = react.memo(function BeatClockWheelArtwork2() {
-    return /* @__PURE__ */ jsxRuntime.jsxs("svg", { viewBox: "0 0 640 640", className: "h-full w-full", role: "img", "aria-label": "Eight-category Beat the Clock wheel", children: [
-      /* @__PURE__ */ jsxRuntime.jsxs("defs", { children: [
-        /* @__PURE__ */ jsxRuntime.jsxs("radialGradient", { id: "beat-clock-studio-wheel-hub", cx: "34%", cy: "24%", children: [
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "0%", stopColor: "#fff0b9" }),
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "42%", stopColor: "#f3ca68" }),
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "100%", stopColor: "#a66d21" })
-        ] }),
-        /* @__PURE__ */ jsxRuntime.jsxs("linearGradient", { id: "beat-clock-studio-wheel-rim", x1: "0", y1: "0", x2: "1", y2: "1", children: [
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "0%", stopColor: "#fff0b3" }),
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "32%", stopColor: "#c08a32" }),
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "62%", stopColor: "#fff0b3" }),
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "100%", stopColor: "#8f5d1d" })
-        ] }),
-        beatClockWheelWedges.map((wedge, index) => /* @__PURE__ */ jsxRuntime.jsxs("linearGradient", { id: `beat-clock-wheel-sector-${index}`, x1: "0", y1: "0", x2: "1", y2: "1", children: [
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "0%", stopColor: wedge.start }),
-          /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "100%", stopColor: wedge.end })
-        ] }, wedge.id))
-      ] }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "309", fill: "#180f21" }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "302", fill: "url(#beat-clock-studio-wheel-rim)" }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "290", fill: "#24172c", stroke: "#fff0b4", strokeOpacity: ".3", strokeWidth: "2" }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "278", fill: "#33203e", stroke: "#9d6e2b", strokeWidth: "3" }),
-      Array.from({ length: 16 }, (_, index) => {
-        const angle = -90 + index * 22.5;
-        const inner = point(angle, index % 2 === 0 ? 276 : 282);
-        const outer = point(angle, 291);
-        return /* @__PURE__ */ jsxRuntime.jsx(
-          "line",
-          {
-            x1: inner.x,
-            y1: inner.y,
-            x2: outer.x,
-            y2: outer.y,
-            stroke: "#f1d398",
-            strokeOpacity: index % 2 === 0 ? ".9" : ".45",
-            strokeWidth: index % 2 === 0 ? "3" : "1.5",
-            strokeLinecap: "round"
-          },
-          `tick-${index}`
-        );
-      }),
-      beatClockWheelWedges.map((wedge, index) => {
-        const start = -112.5 + index * 45;
-        const end = start + 45;
-        const a = point(start, 265);
-        const b = point(end, 265);
-        const mid = start + 22.5;
-        const label = point(mid, 180);
-        let textAngle = mid + 90;
-        if (textAngle > 90 && textAngle < 270) textAngle -= 180;
-        return /* @__PURE__ */ jsxRuntime.jsxs("g", { children: [
-          /* @__PURE__ */ jsxRuntime.jsx("path", { d: `M 320 320 L ${a.x} ${a.y} A 265 265 0 0 1 ${b.x} ${b.y} Z`, fill: `url(#beat-clock-wheel-sector-${index})`, stroke: "#24162d", strokeWidth: "7" }),
-          /* @__PURE__ */ jsxRuntime.jsx("path", { d: `M 320 320 L ${a.x} ${a.y} A 265 265 0 0 1 ${b.x} ${b.y} Z`, fill: "none", stroke: "#fff0bf", strokeOpacity: ".28", strokeWidth: "2" }),
-          /* @__PURE__ */ jsxRuntime.jsx(
-            "text",
-            {
-              x: label.x,
-              y: label.y,
-              textAnchor: "middle",
-              dominantBaseline: "middle",
-              transform: `rotate(${textAngle} ${label.x} ${label.y})`,
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontSize: "26",
-              fontWeight: "800",
-              letterSpacing: "1",
-              fill: "#fff5dd",
-              stroke: "#24162d",
-              strokeWidth: "2",
-              paintOrder: "stroke",
-              children: wedge.lines.map((line, lineIndex) => /* @__PURE__ */ jsxRuntime.jsx("tspan", { x: label.x, dy: wedge.lines.length === 1 ? 0 : lineIndex === 0 ? -11 : 22, children: line }, line))
-            }
-          )
-        ] }, wedge.id);
-      }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "75", fill: "#21142d", stroke: "url(#beat-clock-studio-wheel-rim)", strokeWidth: "10" }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "59", fill: "url(#beat-clock-studio-wheel-hub)", stroke: "#fff0bb", strokeOpacity: ".8", strokeWidth: "2" }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "47", fill: "none", stroke: "#69431b", strokeOpacity: ".75", strokeWidth: "2" }),
-      /* @__PURE__ */ jsxRuntime.jsx("text", { x: "320", y: "329", textAnchor: "middle", fill: "#2b1b35", fontFamily: "Bowlby One, sans-serif", fontSize: "26", letterSpacing: ".5", children: "FGN" }),
-      /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "291", fill: "none", stroke: "#fff5d3", strokeOpacity: ".65", strokeWidth: "3" })
-    ] });
+    return /* @__PURE__ */ jsxRuntime.jsxs(
+      "svg",
+      {
+        viewBox: "0 0 640 640",
+        className: "h-full w-full",
+        style: { display: "block", width: "100%", height: "100%" },
+        role: "img",
+        "aria-label": "Eight-category Beat the Clock wheel",
+        children: [
+          /* @__PURE__ */ jsxRuntime.jsxs("defs", { children: [
+            /* @__PURE__ */ jsxRuntime.jsxs("radialGradient", { id: "beat-clock-studio-wheel-hub", cx: "34%", cy: "24%", children: [
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "0%", stopColor: "#fff0b9" }),
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "42%", stopColor: "#f3ca68" }),
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "100%", stopColor: "#a66d21" })
+            ] }),
+            /* @__PURE__ */ jsxRuntime.jsxs("linearGradient", { id: "beat-clock-studio-wheel-rim", x1: "0", y1: "0", x2: "1", y2: "1", children: [
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "0%", stopColor: "#fff0b3" }),
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "32%", stopColor: "#c08a32" }),
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "62%", stopColor: "#fff0b3" }),
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "100%", stopColor: "#8f5d1d" })
+            ] }),
+            beatClockWheelWedges.map((wedge, index) => /* @__PURE__ */ jsxRuntime.jsxs("linearGradient", { id: `beat-clock-wheel-sector-${index}`, x1: "0", y1: "0", x2: "1", y2: "1", children: [
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "0%", stopColor: wedge.start }),
+              /* @__PURE__ */ jsxRuntime.jsx("stop", { offset: "100%", stopColor: wedge.end })
+            ] }, wedge.id))
+          ] }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "309", fill: "#180f21" }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "302", fill: "url(#beat-clock-studio-wheel-rim)" }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "290", fill: "#24172c", stroke: "#fff0b4", strokeOpacity: ".3", strokeWidth: "2" }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "278", fill: "#33203e", stroke: "#9d6e2b", strokeWidth: "3" }),
+          Array.from({ length: 16 }, (_, index) => {
+            const angle = -90 + index * 22.5;
+            const inner = point(angle, index % 2 === 0 ? 276 : 282);
+            const outer = point(angle, 291);
+            return /* @__PURE__ */ jsxRuntime.jsx(
+              "line",
+              {
+                x1: inner.x,
+                y1: inner.y,
+                x2: outer.x,
+                y2: outer.y,
+                stroke: "#f1d398",
+                strokeOpacity: index % 2 === 0 ? ".9" : ".45",
+                strokeWidth: index % 2 === 0 ? "3" : "1.5",
+                strokeLinecap: "round"
+              },
+              `tick-${index}`
+            );
+          }),
+          beatClockWheelWedges.map((wedge, index) => {
+            const start = -112.5 + index * 45;
+            const end = start + 45;
+            const a = point(start, 265);
+            const b = point(end, 265);
+            const mid = start + 22.5;
+            const label = point(mid, 180);
+            let textAngle = mid + 90;
+            if (textAngle > 90 && textAngle < 270) textAngle -= 180;
+            return /* @__PURE__ */ jsxRuntime.jsxs("g", { children: [
+              /* @__PURE__ */ jsxRuntime.jsx("path", { d: `M 320 320 L ${a.x} ${a.y} A 265 265 0 0 1 ${b.x} ${b.y} Z`, fill: `url(#beat-clock-wheel-sector-${index})`, stroke: "#24162d", strokeWidth: "7" }),
+              /* @__PURE__ */ jsxRuntime.jsx("path", { d: `M 320 320 L ${a.x} ${a.y} A 265 265 0 0 1 ${b.x} ${b.y} Z`, fill: "none", stroke: "#fff0bf", strokeOpacity: ".28", strokeWidth: "2" }),
+              /* @__PURE__ */ jsxRuntime.jsx(
+                "text",
+                {
+                  x: label.x,
+                  y: label.y,
+                  textAnchor: "middle",
+                  dominantBaseline: "middle",
+                  transform: `rotate(${textAngle} ${label.x} ${label.y})`,
+                  fontFamily: "Barlow Condensed, sans-serif",
+                  fontSize: "26",
+                  fontWeight: "800",
+                  letterSpacing: "1",
+                  fill: "#fff5dd",
+                  stroke: "#24162d",
+                  strokeWidth: "2",
+                  paintOrder: "stroke",
+                  children: wedge.lines.map((line, lineIndex) => /* @__PURE__ */ jsxRuntime.jsx("tspan", { x: label.x, dy: wedge.lines.length === 1 ? 0 : lineIndex === 0 ? -11 : 22, children: line }, line))
+                }
+              )
+            ] }, wedge.id);
+          }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "75", fill: "#21142d", stroke: "url(#beat-clock-studio-wheel-rim)", strokeWidth: "10" }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "59", fill: "url(#beat-clock-studio-wheel-hub)", stroke: "#fff0bb", strokeOpacity: ".8", strokeWidth: "2" }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "47", fill: "none", stroke: "#69431b", strokeOpacity: ".75", strokeWidth: "2" }),
+          /* @__PURE__ */ jsxRuntime.jsx("text", { x: "320", y: "329", textAnchor: "middle", fill: "#2b1b35", fontFamily: "Bowlby One, sans-serif", fontSize: "26", letterSpacing: ".5", children: "FGN" }),
+          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "320", cy: "320", r: "291", fill: "none", stroke: "#fff5d3", strokeOpacity: ".65", strokeWidth: "3" })
+        ]
+      }
+    );
   });
   const BEAT_CLOCK_CATEGORY_DEFINITIONS = [
     { id: "music-culture", label: "Music & Culture", target: 80 },
@@ -4343,23 +4353,30 @@ var FGNAudio = (function(exports, react, jsxRuntime) {
     const status = spin ? "Challenge wheel spinning" : reveal ? "Challenge wheel slowing to a stop" : `Wheel stopped on ${beatClockWheelWedges[selectedIndex].label}`;
     return /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-[color:var(--st-accent)]/30 bg-black/25 px-3 py-2 sm:px-6", "data-testid": "wheel-beat-clock", children: [
       /* @__PURE__ */ jsxRuntime.jsx("style", { children: "@keyframes fgnWheelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}" }),
-      /* @__PURE__ */ jsxRuntime.jsxs("div", { className: "relative z-10 aspect-square h-[min(100%,52dvh)] max-h-full max-w-full flex-none", children: [
-        /* @__PURE__ */ jsxRuntime.jsx("div", { className: "absolute -inset-3 rounded-full border border-[color:var(--st-accent)]/25 bg-black/25" }),
-        /* @__PURE__ */ jsxRuntime.jsx(
-          "div",
-          {
-            className: "absolute inset-0 will-change-transform",
-            style: spin ? { animation: "fgnWheelSpin 1.2s linear infinite" } : reveal ? { transform: `rotate(${revealAngle}deg)`, transition: "transform 3.8s cubic-bezier(0.12, 0.85, 0.2, 1)" } : void 0,
-            "aria-hidden": "true",
-            children: /* @__PURE__ */ jsxRuntime.jsx(BeatClockWheelArtwork, {})
-          }
-        ),
-        /* @__PURE__ */ jsxRuntime.jsx("div", { className: "absolute left-1/2 top-[-10px] z-20 -translate-x-1/2", "aria-hidden": "true", "data-testid": "pointer-beat-clock", children: /* @__PURE__ */ jsxRuntime.jsxs("svg", { viewBox: "0 0 64 82", className: "h-[min(72px,9vh)] w-[min(56px,7vh)]", children: [
-          /* @__PURE__ */ jsxRuntime.jsx("path", { d: "M32 78 4 12Q1 4 10 4h44q9 0 6 8L32 78Z", fill: "#25162e", stroke: "#fff2be", strokeWidth: "5" }),
-          /* @__PURE__ */ jsxRuntime.jsx("path", { d: "M32 63 16 17h32L32 63Z", fill: "#df4358", stroke: "#f6c85f", strokeWidth: "3" }),
-          /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "32", cy: "13", r: "4", fill: "#fff4c9" })
-        ] }) })
-      ] }),
+      /* @__PURE__ */ jsxRuntime.jsxs(
+        "div",
+        {
+          className: "relative z-10 aspect-square max-h-full max-w-full flex-none",
+          style: { width: "min(52dvh, 100%)", height: "min(52dvh, 100%)" },
+          children: [
+            /* @__PURE__ */ jsxRuntime.jsx("div", { className: "absolute -inset-3 rounded-full border border-[color:var(--st-accent)]/25 bg-black/25" }),
+            /* @__PURE__ */ jsxRuntime.jsx(
+              "div",
+              {
+                className: "absolute inset-0 will-change-transform",
+                style: spin ? { animation: "fgnWheelSpin 1.2s linear infinite" } : reveal ? { transform: `rotate(${revealAngle}deg)`, transition: "transform 3.8s cubic-bezier(0.12, 0.85, 0.2, 1)" } : void 0,
+                "aria-hidden": "true",
+                children: /* @__PURE__ */ jsxRuntime.jsx(BeatClockWheelArtwork, {})
+              }
+            ),
+            /* @__PURE__ */ jsxRuntime.jsx("div", { className: "absolute left-1/2 top-[-10px] z-20 -translate-x-1/2", "aria-hidden": "true", "data-testid": "pointer-beat-clock", children: /* @__PURE__ */ jsxRuntime.jsxs("svg", { viewBox: "0 0 64 82", className: "h-[min(72px,9vh)] w-[min(56px,7vh)]", children: [
+              /* @__PURE__ */ jsxRuntime.jsx("path", { d: "M32 78 4 12Q1 4 10 4h44q9 0 6 8L32 78Z", fill: "#25162e", stroke: "#fff2be", strokeWidth: "5" }),
+              /* @__PURE__ */ jsxRuntime.jsx("path", { d: "M32 63 16 17h32L32 63Z", fill: "#df4358", stroke: "#f6c85f", strokeWidth: "3" }),
+              /* @__PURE__ */ jsxRuntime.jsx("circle", { cx: "32", cy: "13", r: "4", fill: "#fff4c9" })
+            ] }) })
+          ]
+        }
+      ),
       /* @__PURE__ */ jsxRuntime.jsx("span", { className: "sr-only", role: "status", "aria-live": "polite", children: status }),
       spin && /* @__PURE__ */ jsxRuntime.jsx("div", { className: "absolute bottom-4 z-20 font-cond text-[10px] font-bold uppercase tracking-[.22em] text-[color:var(--st-muted)]", children: "Contestant controls the stop" })
     ] });
