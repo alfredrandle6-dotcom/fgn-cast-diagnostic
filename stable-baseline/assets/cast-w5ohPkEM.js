@@ -1,0 +1,1 @@
+const e="urn:x-cast:com.familygamenight.cast";function a(r){let t=r;if(typeof t=="string")try{t=JSON.parse(t)}catch{return null}return!t||typeof t!="object"||Array.isArray(t)?null:t}export{e as C,a as p};
