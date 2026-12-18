@@ -145,6 +145,7 @@ var FGNAudio = (function(exports, react, jsxRuntime) {
     return ctx;
   }
   const wheelSpinBuffers = /* @__PURE__ */ new Map();
+  const WHEEL_SPIN_GAIN = 0.55;
   function loadWheelSpinBuffer(url, context) {
     const existing = wheelSpinBuffers.get(url);
     if (existing) return existing;
@@ -177,6 +178,8 @@ var FGNAudio = (function(exports, react, jsxRuntime) {
       source.playbackRate.exponentialRampToValueAtTime(0.35, end);
       gain.gain.cancelScheduledValues(now);
       gain.gain.setValueAtTime(gain.gain.value, now);
+      const fadeStart = Math.max(now, end - 0.06);
+      gain.gain.setValueAtTime(WHEEL_SPIN_GAIN, fadeStart);
       gain.gain.linearRampToValueAtTime(0, end);
       try {
         source.stop(end + 0.03);
@@ -198,7 +201,7 @@ var FGNAudio = (function(exports, react, jsxRuntime) {
           nextSource.loop = true;
           nextSource.playbackRate.setValueAtTime(1.15, context.currentTime);
           nextGain.gain.setValueAtTime(0, context.currentTime);
-          nextGain.gain.linearRampToValueAtTime(0.18, context.currentTime + 0.08);
+          nextGain.gain.linearRampToValueAtTime(WHEEL_SPIN_GAIN, context.currentTime + 0.08);
           nextSource.connect(nextGain).connect(output ?? context.destination);
           const tracked = sources.track(nextSource, () => {
             nextGain.disconnect();
