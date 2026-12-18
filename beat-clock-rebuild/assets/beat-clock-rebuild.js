@@ -558,7 +558,7 @@ var FGNAudio = (function(exports, react, jsxRuntime) {
       }
       if (g.mode === "beat-the-clock") {
         if (cur.phase === "result" && p.phase === "challenge") {
-          if (!playEffect("wrongAnswer")) {
+          if (!playTriviaWrongAnswerEffect()) {
             tone(220, 0, 0.28, "sine", 0.14);
           }
         } else if (cur.phase === "challenge" && p.phase === "revealing") {
