@@ -19,7 +19,7 @@
       button { font-size: 17px; font-weight: 700; padding: 12px 14px; border-radius: 10px; border: 0; background: #f5c542; color: #07112e; }
       button.secondary { background: #2b3a70; color: #fff; }
       button:disabled { opacity: .45; }
-      .actions { display: flex; gap: 8px; } .actions button { flex: 1; }
+      .actions[hidden] { display: none; } .actions { display: flex; gap: 8px; } .actions button { flex: 1; }
       .verdict { font-size: 18px; font-weight: 700; padding: 12px; border-radius: 10px; margin-bottom: 12px; background: #1b2652; }
       .verdict.pass { background: #0f5132; } .verdict.fail { background: #7a1c1c; }
       #status { white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; color: #cfd6ea; }
@@ -32,7 +32,7 @@
       dl.sdk dd.ok { color: #6ee7a8; } dl.sdk dd.bad { color: #ff8a8a; }
       .muted { color: #8a93b0; font-size: 13px; } code { color: #f5c542; word-break: break-all; }
     </style>
-    <script type="module" crossorigin src="/fgn-cast-diagnostic/cast-diagnostic/assets/sender-DeOdglgw.js"></script>
+    <script type="module" crossorigin src="/fgn-cast-diagnostic/cast-diagnostic/assets/sender-w1R--ZOz.js"></script>
     <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/cast-w5ohPkEM.js">
     <link rel="modulepreload" crossorigin href="/fgn-cast-diagnostic/cast-diagnostic/assets/storage-BF_9fbth.js">
@@ -73,6 +73,10 @@
       <div class="actions card">
         <button id="cast" disabled>Cast to TV</button>
         <button id="stop" class="secondary" disabled>Stop casting</button>
+      </div>
+      <div class="actions card" id="public-room-actions" hidden>
+        <button id="change-room" class="secondary" hidden>Change room</button>
+        <button id="reset-pairing" class="secondary" hidden>Disconnect / reset pairing</button>
       </div>
       <div id="verdict" class="verdict">Loading…</div>
       <div class="card"><div id="status"></div></div>
